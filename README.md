@@ -10,7 +10,7 @@ The documentation is written in Markdown (`docs/`) and built with
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install zensical
+pip install zensical==0.0.71   # version used by the CI
 zensical serve            # live preview on http://localhost:8000
 zensical build --strict   # static site in site/
 ```

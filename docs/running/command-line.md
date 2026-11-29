@@ -14,7 +14,7 @@ $ onikarun --help command-line
 which produces an output similar to:
 
 ``` text
-Version : 1.0.4
+Version : 1.1.0
 MPI     : 1    process
 CPU     : 20   cores (max 20) : 0-19
 OpenMP  : 20   threads (v4.0)
@@ -154,7 +154,7 @@ These items are nested in `profiling`, so the options start with `--profiling-tr
 :   Enable generation of an execution trace.
 
 `--profiling-trace-format <std::string>` *(default: "yaml")*
-:   Output format of the generated trace file (e.g. `vite` or `dot`).
+:   Output format of the generated trace file: `yaml`, `vite` or `dot`.
 
 `--profiling-trace-file <std::string>` *(default: "trace")*
 :   Base name of the generated trace file.
@@ -367,7 +367,8 @@ Fine-tune task scheduling and GPU execution parameters.
 :   Path to a plugin database file used to speed up plugin discovery.
 
 `--plugins <StringVector>` *(default: {})*
-:   List of plugins to load explicitly. *Not used in Onika 1.1.0: the value is read but has no effect.* Use `--generate_plugins_db true` to load all plugins.
+:   List of plugins to load at startup, by name (`onikaTools` or `onikaTools-plugin`, for `libonikaTools-plugin.so` in the plugin directories) or by file path, e.g. `--plugins '[onikaTools]'`.
+    *Onika `main` only: in 1.1.0 the value is read but has no effect.* Use `--generate_plugins_db true` to load all plugins.
 
 `--generate_plugins_db <bool>` *(default: false)*
 :   Generate the plugin database file and exit.

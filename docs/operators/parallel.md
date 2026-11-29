@@ -305,7 +305,7 @@ which avoid one atomic per thread. `BlockSize` must be **exactly** the number of
 threads of the block:
 
 ``` cpp
-#include <onika/cuda/uninitialized_place_holder.h>   // needed before cuda_reduction.h in Onika 1.1.0
+#include <onika/cuda/uninitialized_place_holder.h>   // only needed with Onika 1.1.0 (included by cuda_reduction.h after 1.1.0)
 #include <onika/cuda/cuda_reduction.h>
 
 static constexpr int GPU_BLOCK = 128;                                // threads per block on GPU

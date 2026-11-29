@@ -32,7 +32,7 @@ when configuring.
 | `ONIKA_MEMORY_ZERO_ALLOC` | `OFF` | Fills new allocations with zeros. |
 | `SOATL_SIZE_TYPE_32BITS` | `ON` | Uses 32-bit array sizes in SOATL containers (64-bit if `OFF`). |
 | `ONIKA_INTERNAL_UNIT_SYSTEM` | SI | Initial internal unit system, as 8 C++ unit names (see [Units](../libraries/units.md#internal-unit-system)). |
-| `ONIKA_DEFAULT_DATA_DIRS` | `.:./data:<prefix>/share/data` | Default search path for data files (`ONIKA_DATA_PATH` overrides it). |
+| `ONIKA_DEFAULT_DATA_DIRS` | `.:./data:<prefix>/data` | Default search path for data files (`ONIKA_DATA_PATH` overrides it). Before Onika `main` (after 1.1.0) the default was `<prefix>/share/data`, a directory that is not installed. |
 
 **Tests, extras and site**
 
@@ -43,6 +43,7 @@ when configuring.
 | `ONIKA_REGRESSION_TEST_ENABLE` | `ON` | Enables regression tests (`ctest`). |
 | `ONIKA_REGRESSION_TEST_ENABLE_SEQ` / `_MT` / `_MPI` | `ON` | Sequential, multi-threaded and MPI tests. |
 | `ONIKA_BUILD_CONTRIBS` | `OFF` | Builds the `contribs` directory. |
+| `ONIKA_CONTRIBS_EGL` | `ON` | With `ONIKA_BUILD_CONTRIBS`: builds the EGL rendering components. |
 | `ONIKA_BUILD_<Plugin>` | `ON` | Builds plugin `<Plugin>` (one option per plugin, see [Plugins](../operators/plugins.md)). |
 | `ONIKA_HAS_CCC_USER` | `OFF` | Uses the CCC job resource interface (remaining time, for `sim_continue`). |
 | `ONIKA_FUTURE_DEPRECATION` | `OFF` | Shows warnings for features that will be deprecated. |
@@ -58,11 +59,30 @@ when configuring.
 | `ONIKA_ENABLE_KERNEL_DEBUG_INFO` | `OFF` | Debug information for parallel kernels. |
 | `ONIKA_PARFOR_OMPSCHED_DEFAULT`, `ONIKA_BLKPARFOR_OMPSCHED_DEFAULT` | `OMP_SCHED_GUIDED` | Default OpenMP schedule of `parallel_for` / `block_parallel_for` on CPU (see [Options](../operators/parallel.md#parallel-options)). |
 | `ONIKA_OMP_MAX_DEPENDS` | 10 | Maximum number of dynamic OpenMP task dependences. |
+| `ONIKA_TASKS_PER_CORE` | 4 | Default of `--onika-parallel_task_core_mult`: OpenMP tasks per core in task mode. |
+| `ONIKA_CU_MAX_THREADS_PER_BLOCK` | 128 | Default of `--onika-gpu_block_size`: GPU block size (threads) of 1D kernels, also used for launch bounds. |
+| `ONIKA_CU_MIN_BLOCKS_PER_SM` | 4 | Default of `--onika-gpu_sm_mult`: GPU blocks per streaming multiprocessor. |
 | `ONIKA_DEFAULT_ALIGNMENT`, `ONIKA_DEFAULT_CHUNK_SIZE`, `ONIKA_MINIMUM_CUDA_ALIGNMENT` | `-1` (auto) | Force memory alignment and SIMD chunk size (see [Memory](../libraries/memory.md#cudammvector)). |
 | `ONIKA_EXTERNAL_PROFILER` | `NVTX` | With `ONIKA_ENABLE_EXTERNAL_PROFILER`: `NVTX` or `ROCTX`; `ONIKA_EXTERNAL_PROFILER_INCLUDE_DIRS` / `_LIBS` locate it. |
 
 Dependencies are found with the standard CMake variables, e.g.
 `-Dyaml-cpp_DIR=<prefix>/lib/cmake/yaml-cpp`, `-DMPI_CXX_COMPILER=mpicxx`.
+
+**MPI launcher for tests**
+
+These variables set how `ctest` launches MPI tests (useful on clusters with
+a job launcher such as `srun` or `ccc_mprun`); they are exported to codes
+built on Onika.
+
+| Variable | Default | Effect |
+|---|---|---|
+| `ONIKA_MPIRUN_CMD` | `MPIEXEC_EXECUTABLE`, else `mpirun` | MPI launcher command. |
+| `ONIKA_ALWAYS_USE_MPIRUN` | `OFF` | Also run sequential and multi-threaded tests through the launcher (needed when programs cannot run outside a job). |
+| `MPIEXEC_NUMPROC_FLAG`, `MPIEXEC_NUMCORE_FLAG` | from `FindMPI` | Launcher flags giving the number of processes and of cores per process, e.g. `-n` and `-c`. |
+| `MPIEXEC_PREFLAGS`, `MPIEXEC_POSTFLAGS`, `MPIEXEC_MAX_NUMPROCS` | from `FindMPI` | Extra launcher flags, maximum number of processes. |
+| `ONIKA_MPIRUN_CMD_DBG`, `MPIEXEC_PREFLAGS_DBG`, ... | same as above | `_DBG` variants used for tests run under a debugger (`DEBUGGER_COMMAND`, default `gdb -ex run --args`). |
+
+Examples for specific machines are in `doc/build-examples.txt` of the Onika sources.
 
 ## Tests with CMake and `ctest` { #tests }
 
