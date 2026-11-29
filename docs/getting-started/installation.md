@@ -206,7 +206,7 @@ $ ./install-onika/bin/onikarun /dev/null
 An empty input file runs the default simulation from `main-config.msp`, which prints:
 
 ``` text
-Version : 1.1.0
+Version : 1.0.4
 MPI     : 1    process
 CPU     : 12   cores (max 12) : 0-11
 OpenMP  : 4    threads (v5.0)
@@ -234,7 +234,7 @@ Internal unit system for default conversions
 !!! note
 
     The 1.1.0 release (and the 1.0.5 and 1.0.6 tags) print `Version : 1.0.4`:
-    the version number of `CMakeLists.txt` was updated after the 1.1.0 release.
+    the version number in `CMakeLists.txt` was not updated for these releases.
 
 The first lines describe the machine (cores, threads, SIMD). The numbers depend on your machine.
 `vgpu disabled` means no GPU was used (CPU-only build, or `--nogpu`).
