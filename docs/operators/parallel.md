@@ -433,4 +433,4 @@ laptop GPU busy for several minutes.
 - `--onika-gpu_block_size`, `--onika-gpu_sm_mult`: GPU grid shape.
 - `--onika-parallel_task_core_mult`: number of CPU tasks per core.
 
-See [Command-line options](../running/command-line.md).
+See the [Configuration reference](../reference/configuration.md#config-onika).

@@ -19,9 +19,10 @@ $ zensical build --strict         # static site in site/, warnings are errors
 
 ## Page conventions
 
-- One section per directory: `discover`, `getting-started`, `inputs`,
-  `operators`, `coupling`, `python`, `libraries`, `running`, `reference`, `project`. Each new page must
-  also be added to `nav` in `zensical.toml`.
+- Pages are grouped in directories: `discover`, `getting-started`, `inputs`,
+  `running`, `operators`, `libraries`, `coupling`, `python`, `reference`. The
+  navigation sections are defined in `nav` of `zensical.toml`, where each new
+  page must also be added.
 - Link to other pages with relative paths to the `.md` file, e.g.
   `[operator anatomy](../operators/anatomy.md)`. Give important sections an
   explicit anchor, `## Batches { #msp-batches }`, and link to it with

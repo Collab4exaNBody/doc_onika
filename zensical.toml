@@ -22,23 +22,18 @@ nav = [
         "getting-started/first-run.md",
         "getting-started/first-input.md",
         "getting-started/first-operator.md",
-        "getting-started/docker-hip.md",
     ]},
-    {"Write inputs" = [
+    {"Simulations" = [
         "inputs/msp-language.md",
-        "inputs/configuration.md",
+        "running/run.md",
+        "running/profiling-debugging.md",
     ]},
     {"Build operators" = [
         "operators/anatomy.md",
         "operators/plugins.md",
         "operators/parallel.md",
         "operators/advanced.md",
-    ]},
-    {"Embed & couple" = [
-        "coupling/embedding.md",
-    ]},
-    {"Python" = [
-        "python/pyonika.md",
+        "operators/testing.md",
     ]},
     {"Libraries" = [
         "libraries/memory.md",
@@ -47,23 +42,24 @@ nav = [
         "libraries/mpi.md",
         "libraries/utilities.md",
     ]},
-    {"Run & tune" = [
-        "running/command-line.md",
-        "running/profiling-debugging.md",
+    {"Embed & drive" = [
+        "coupling/embedding.md",
+        "python/pyonika.md",
     ]},
     {"Reference" = [
+        "reference/configuration.md",
         "reference/builtin-operators.md",
         "reference/cmake-options.md",
         "reference/glossary.md",
         "reference/internals.md",
-    ]},
-    {"Project" = [
-        "project/contributing-docs.md",
+        "reference/contributing-docs.md",
     ]},
 ]
 
+
 extra_javascript = [
     "javascripts/mathjax.js",
+    "javascripts/toc-bottom.js",
     "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
 ]
 
@@ -94,6 +90,7 @@ features = [
     "navigation.tracking",
     "navigation.sections",
     "navigation.indexes",
+    "toc.integrate",
 ]
 logo = "img/onika_logo.png"
 favicon = "img/onika_logo.png"

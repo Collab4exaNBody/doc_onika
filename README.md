@@ -20,7 +20,7 @@ zensical build --strict   # static site in site/
 Only `main` is published for now (`DOC_BRANCHES` in
 `.github/workflows/docs.yml`). More branches can be added there to publish
 previews side by side, with a version selector in the header. See
-`docs/project/contributing-docs.md`.
+`docs/reference/contributing-docs.md`.
 
 Build the published site locally:
 

@@ -43,7 +43,6 @@ when configuring.
 | `ONIKA_REGRESSION_TEST_ENABLE` | `ON` | Enables regression tests (`ctest`). |
 | `ONIKA_REGRESSION_TEST_ENABLE_SEQ` / `_MT` / `_MPI` | `ON` | Sequential, multi-threaded and MPI tests. |
 | `ONIKA_BUILD_CONTRIBS` | `OFF` | Builds the `contribs` directory. |
-| `ONIKA_CONTRIBS_EGL` | `ON` | With `ONIKA_BUILD_CONTRIBS`: builds the EGL rendering components. |
 | `ONIKA_BUILD_<Plugin>` | `ON` | Builds plugin `<Plugin>` (one option per plugin, see [Plugins](../operators/plugins.md)). |
 | `ONIKA_HAS_CCC_USER` | `OFF` | Uses the CCC job resource interface (remaining time, for `sim_continue`). |
 | `ONIKA_FUTURE_DEPRECATION` | `OFF` | Shows warnings for features that will be deprecated. |
@@ -84,33 +83,8 @@ built on Onika.
 
 Examples for specific machines are in `doc/build-examples.txt` of the Onika sources.
 
-## Tests with CMake and `ctest` { #tests }
+## Tests
 
-`find_package(onika)` also provides CMake functions to declare tests in an
-application or a plugin project:
-
-| Function | Meaning |
-|---|---|
-| `onika_add_test(<name> <command> [args...])` | Adds the test `onika_test_<name>` running `<command>`. |
-| `onika_add_test_par(<name> <np> <nc> <command> [args...])` | Same, with `<np>` MPI processes and `<nc>` threads each. |
-| `AddRegressionTestDir(<dir>)` | Adds one test per `*.msp` file of each sub-directory of `<dir>`, run with `onikarun`, in sequential (`_seq`), multi-threaded (`_mt`) and MPI (4 processes, `_par`) variants. |
-
-The **first line** of each `.msp` file of `AddRegressionTestDir` can contain
-keywords that control its variants:
-
-| Keyword | Effect |
-|---|---|
-| `no-seq`, `no-mt`, `no-mpi` | Do not create this variant. |
-| `nthreads=<n>` or `nthreads=max` | Threads for the `_mt` and `_par` variants (default 4). |
-| `enable-if-<VAR>` / `enable-if-<VAR>=<value>` | Create the test only if the CMake variable `<VAR>` is true (or equal to `<value>`). |
-
-``` yaml
-# no-mpi nthreads=8 enable-if-ONIKA_BUILD_CUDA
-simulation:
-  - ...
-```
-
-The variants are switched globally by `ONIKA_REGRESSION_TEST_ENABLE_SEQ`,
-`_MT` and `_MPI`. Run the tests with `ctest` in the build directory.
-Unit tests embedded in plugins are run differently, with
-`--run_unit_tests` (see [Unit tests](../libraries/utilities.md#unit-tests)).
+`ONIKA_ENABLE_TESTS` and the `ONIKA_REGRESSION_TEST_*` options above build
+Onika's own tests. To declare tests in your own project (`onika_add_test`,
+`AddRegressionTestDir`), see [Testing](../operators/testing.md#tests).

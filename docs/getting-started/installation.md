@@ -67,7 +67,7 @@ To build **Onika**, you need:
 
 ## Installing Onika
 
-=== "CMake (CPU only)"
+=== "GCC (CPU)"
 
     ``` bash
     export CURRENT_HOME=$PWD
@@ -79,7 +79,7 @@ To build **Onika**, you need:
     cmake --build ${CURRENT_HOME}/build-onika -j 10 --target install
     ```
 
-=== "CMake (CUDA)"
+=== "CUDA"
 
     ``` bash
     export CURRENT_HOME=$PWD
@@ -95,7 +95,7 @@ To build **Onika**, you need:
 
     Set `CMAKE_CUDA_ARCHITECTURES` to your GPU (e.g. `80` for A100, `90` for H100).
 
-=== "CMake (HIP)"
+=== "HIP"
 
     ``` bash
     export CURRENT_HOME=$PWD
@@ -105,14 +105,17 @@ To build **Onika**, you need:
         -DCMAKE_INSTALL_PREFIX=${CURRENT_HOME}/install-onika \
         -Dyaml-cpp_DIR=${PATH_TO_YAML}/lib/cmake/yaml-cpp \
         -DONIKA_BUILD_CUDA=ON \
-        -DONIKA_ENABLE_HIP=ON
+        -DONIKA_ENABLE_HIP=ON \
+        -DCMAKE_HIP_ARCHITECTURES=gfx90a \
+        -DONIKA_HAS_GPU_ATOMIC_MIN_MAX_DOUBLE=ON
     cmake --build ${CURRENT_HOME}/build-onika -j 10 --target install
     ```
 
     HIP support uses the same code path as CUDA: `ONIKA_BUILD_CUDA`
     enables GPU support and `ONIKA_ENABLE_HIP` selects HIP instead of CUDA.
+    See [HIP builds](#hip) below.
 
-=== "CMake (macOS)"
+=== "macOS"
 
     ``` bash
     brew install cmake ninja llvm open-mpi yaml-cpp
@@ -158,10 +161,32 @@ it** (plugins, exaNBody...). It is empty on x86-64 (no flags added) and
 `-DONIKA_ARCH_FLAGS="-march=x86-64-v3"`, `"-march=native"`, or
 `"-mcpu=neoverse-v2"` / `"-mcpu=native"` on ARM (Graviton, Grace, Apple M).
 
+### HIP builds { #hip }
+
+- `CMAKE_HIP_ARCHITECTURES` is the target GPU: `gfx90a` for MI250, `gfx942`
+  for MI300. Only the ROCm/HIP toolchain is needed to compile: the machine does
+  not need an AMD GPU.
+- `ONIKA_HAS_GPU_ATOMIC_MIN_MAX_DOUBLE=ON` uses the native atomic min/max on
+  `double` (see [CMake options](../reference/cmake-options.md)).
+- If HIP's `clang++` picks an unsuitable GCC installation (errors in standard
+  headers), point it to the right one:
+  `-DCMAKE_HIP_FLAGS="--gcc-install-dir=$(dirname $(g++ -print-libgcc-file-name))"`.
+- If a configuration failed (missing MPI...), remove the build directory before
+  trying again, so that CMake does not reuse its cache.
+- **Projects built on a HIP installation** (your plugins, exaNBody...) must
+  also be configured with `-DONIKA_USE_HIP=ON`:
+
+    ``` bash
+    cmake -S my-plugins -B build-my-plugins -Donika_DIR=<install-prefix> -DONIKA_USE_HIP=ON
+    ```
+
+    Without it, `onika_add_plugin` does not compile `.cu` files as HIP and CMake
+    stops with `Cannot determine link language for target "myPlugin-plugin"`.
+
 ### macOS { #macos }
 
 Onika `main` (macOS support was merged after the 1.1.0 release) builds on
-macOS for **CPU** execution (no GPU support), with the "CMake (macOS)"
+macOS for **CPU** execution (no GPU support), with the "macOS"
 commands above. Tested on Apple Silicon with Homebrew. Differences with Linux:
 
 - **compiler**: Apple clang (`/usr/bin/clang++`) has no OpenMP and
@@ -176,7 +201,7 @@ commands above. Tested on Apple Silicon with Homebrew. Differences with Linux:
 - `--debug-fpe` (floating point exception trapping) and `--pinethreads`
   (thread pinning) are not available: they are ignored with a warning.
 
-All CMake options are listed in [CMake options](../reference/cmake-options.md). To build for AMD GPUs on a machine without one, see [Building for AMD GPUs (HIP) in Docker](docker-hip.md).
+All CMake options are listed in [CMake options](../reference/cmake-options.md).
 
 ## What gets installed
 

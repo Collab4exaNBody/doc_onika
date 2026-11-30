@@ -155,22 +155,14 @@ inline bool is_sink() const override final
 
 ## Logging
 
-Use Onika's log streams instead of `std::cout`, so that output follows the
-`--logging-*` options (rank 0 only by default, redirection to files):
-
-``` cpp
-#include <onika/log.h>
-
-onika::lout << "normal message" << std::endl;
-onika::lerr << "error message" << std::endl;
-ldbg << "debug message, shown with --logging-debug" << std::endl;
-```
-
-Inside an operator, `ldbg` is filtered by `--debug-filter`.
+Use Onika's log streams (`onika::lout`, `onika::lerr`, `ldbg` from
+`onika/log.h`) instead of `std::cout`, so that output follows the
+`--logging-*` options. See [Logging](../libraries/utilities.md#logging).
 
 ## Next
 
 - Build your operators as a plugin: [Plugins](plugins.md).
 - Run them on CPU and GPU: [Parallel API: one code for CPU and GPU](parallel.md).
 - Custom slot types, several implementations, custom factories, life cycle: [Advanced operators](advanced.md).
+- Test them: [Testing](testing.md).
 - Data structures for your operators: [Memory and containers](../libraries/memory.md), [Math types](../libraries/math.md), [Units](../libraries/units.md), [MPI utilities](../libraries/mpi.md), [Utilities](../libraries/utilities.md).
