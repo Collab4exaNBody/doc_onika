@@ -32,7 +32,7 @@ Onika is the foundation of the exaNBody particle simulation platform, but it is 
 
     Onika connects slots by name, removes operators whose results are never
     used, and runs the graph with MPI, OpenMP and CUDA/HIP.
-    See [Command-line options](../running/command-line.md).
+    See [Running a simulation](../running/run.md).
 
 </div>
 

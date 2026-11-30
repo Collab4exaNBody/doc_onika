@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x
-      - run: pip install zensical
+      - run: pip install zensical==0.0.71
       - run: zensical build --strict --clean
       # The env context is not available in a job-level `if`, so whether this
       # ref is a published branch is computed here and passed to deploy.
@@ -61,7 +61,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x
-      - run: pip install zensical
+      - run: pip install zensical==0.0.71
       - run: bash scripts/build_versions.sh public
       - uses: actions/upload-pages-artifact@v4
         with:

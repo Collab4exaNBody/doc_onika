@@ -28,7 +28,7 @@ onika_add_plugin(myPlugin ${CMAKE_CURRENT_SOURCE_DIR}/src)
 - compiles `*.cu` files with CUDA (or HIP) when Onika was built with GPU
   support, and as plain C++ otherwise, so the same source works everywhere.
   With a **HIP** build of Onika, configure your project with
-  `-DONIKA_USE_HIP=ON` (see [HIP in Docker](../getting-started/docker-hip.md#5-build-plugins-and-applications-against-the-hip-installation));
+  `-DONIKA_USE_HIP=ON` (see [HIP builds](../getting-started/installation.md#hip));
 - compiles files in `<dir>/lib`, if this directory exists, into a separate
   shared library `lib<Name>.so` for code shared between plugins;
 - includes `<dir>/<Name>.cmake` if it exists, for plugin-specific settings;

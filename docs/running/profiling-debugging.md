@@ -3,7 +3,7 @@
 <span class="badge badge-user">Simulation user</span> <span class="badge badge-opdev">Operator developer</span>
 
 This page groups the options you need when something goes wrong or is slow.
-All options are described in [Command-line options](command-line.md).
+All options are described in the [Configuration reference](../reference/configuration.md).
 
 ## When an operator does not run
 

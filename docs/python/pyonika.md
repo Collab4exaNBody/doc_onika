@@ -173,7 +173,7 @@ argv = pyonika.command_line("step3.msp",
 ctx = pyonika.init(argv)
 ```
 
-Options written by hand follow the [command-line](../running/command-line.md)
+Options written by hand follow the [command-line](../running/run.md#options)
 rules: `"--omp_num_threads", "4"` are two list elements, a boolean option
 alone means `true` (`"--nogpu"`), and `-` separates nested keys, so the
 option names must be spelled exactly (`--nogpu`, not `--no-gpu`).

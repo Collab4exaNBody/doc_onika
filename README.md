@@ -10,7 +10,7 @@ The documentation is written in Markdown (`docs/`) and built with
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install zensical
+pip install zensical==0.0.71   # version used by the CI
 zensical serve            # live preview on http://localhost:8000
 zensical build --strict   # static site in site/
 ```
@@ -20,7 +20,7 @@ zensical build --strict   # static site in site/
 Only `main` is published for now (`DOC_BRANCHES` in
 `.github/workflows/docs.yml`). More branches can be added there to publish
 previews side by side, with a version selector in the header. See
-`docs/project/contributing-docs.md`.
+`docs/reference/contributing-docs.md`.
 
 Build the published site locally:
 

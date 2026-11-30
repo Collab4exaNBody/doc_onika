@@ -8,7 +8,7 @@ applications that extend it. Each module is a directory of
 
 | Module | Content | Documented in |
 |---|---|---|
-| `app/` | Application API (`init`, `run`, `end`), the `configuration` block (`ApplicationConfiguration`, `default_app_config.h`), profilers, graph output | [Using Onika from C++](../coupling/embedding.md), [The `configuration` block](../inputs/configuration.md) |
+| `app/` | Application API (`init`, `run`, `end`), the `configuration` block (`ApplicationConfiguration`, `default_app_config.h`), profilers, graph output | [Using Onika from C++](../coupling/embedding.md), [Configuration reference](configuration.md) |
 | `scg/` | Simulation component graph: `OperatorNode`, slots, factory, batches | [Anatomy](../operators/anatomy.md), [Advanced operators](../operators/advanced.md) |
 | `scg-builtin-components/` (src) | Built-in operators | [Built-in operators](builtin-operators.md) |
 | `parallel/`, `cuda/` | CPU/GPU parallel execution | [Parallel API](../operators/parallel.md) |
@@ -19,7 +19,7 @@ applications that extend it. Each module is a directory of
 | `omp/` | OpenMP tools (OMPT) and `detach` support | below |
 | `trace/` | Execution trace formats | below, and [Execution traces](../running/profiling-debugging.md#execution-traces) |
 | `dag/` | Task dependency graphs | below |
-| `test/` | Embedded unit tests | [Unit tests](../libraries/utilities.md#unit-tests) |
+| `test/` | Embedded unit tests | [Testing](../operators/testing.md#unit-tests) |
 
 ## How a run proceeds
 
@@ -42,7 +42,7 @@ applications that extend it. Each module is a directory of
 (`run_prolog`, `execute`, `run_epilog` for each operator). `end()` writes
 profiling output and frees all slot resources.
 
-## The `configuration` block in C++
+## The `configuration` block in C++ { #internals-config }
 
 `include/onika/app/default_app_config.h` declares every option with macros:
 

@@ -1,3 +1,9 @@
+---
+hide:
+  - navigation
+  - toc
+---
+
 # Onika documentation
 
 **Onika** (*Object Network Interface for Knit Applications*) is a component-based
@@ -6,10 +12,10 @@ HPC platform for building numerical simulation codes. You write small C++
 simulation graph with a YAML input file. Onika then runs that graph with MPI,
 OpenMP and CUDA/HIP.
 
-The docs follow the knitting idea, from the thread to the finished fabric:
-*discover* the yarn, *cast on* with a first run, read the *pattern* (input
-files), make your own *stitches* (operators), work *on the needles*
-(run and tune), and keep the *swatch book* (reference) close by.
+The documentation follows the same order as you will: install and run a first
+example (*Get started*), write and run input files (*Simulations*), write your
+own operators (*Build operators*, *Libraries*), drive Onika from another code or
+from Python (*Embed & drive*), and look up details in the *Reference*.
 
 ``` mermaid
 flowchart LR
@@ -31,7 +37,8 @@ flowchart LR
     input files.
 
     **Path:** [install](getting-started/installation.md) → [first run](getting-started/first-run.md) → [input files](inputs/msp-language.md) →
-    [command line](running/command-line.md)
+    [running](running/run.md) →
+    [configuration](reference/configuration.md)
 
 -   __Operator developer__
 
@@ -41,7 +48,8 @@ flowchart LR
 
     **Path:** [first operator](getting-started/first-operator.md) → [operator anatomy](operators/anatomy.md) →
     [plugins](operators/plugins.md) →
-    [parallel API](operators/parallel.md)
+    [parallel API](operators/parallel.md) →
+    [testing](operators/testing.md)
 
 -   __Framework developer__
 

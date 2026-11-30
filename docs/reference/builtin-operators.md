@@ -3,7 +3,7 @@
 <span class="badge badge-user">Simulation user</span> <span class="badge badge-opdev">Operator developer</span>
 
 These operators are part of Onika itself (`src/scg-builtin-components`) and
-are always available. Applications add many more through plugins.
+are always available, except those of the [`onikaTools` plugin](#onikatools), shipped and installed with Onika. Applications add many more through plugins.
 `onika-exec --help <operator>` prints the up-to-date slots of any operator.
 
 Slot directions: **IN** input, **OUT** output, **IN/OUT** both.
@@ -52,3 +52,26 @@ Slot directions: **IN** input, **OUT** output, **IN/OUT** both.
 | `init_cuda` | `mpi` IN, `enable_cuda` IN/OUT (true), `rotate_gpu` IN (0), `mpi_even_only` IN (false), `smem_bksize` IN, `device_limits` IN | Initializes GPUs and assigns a device to each MPI process (`rotate_gpu` shifts the device index). Prints `vgpu disabled` when no GPU is used. |
 | `finalize_cuda` | *(none)* | Releases GPU resources at the end of the run. |
 | `unit_system` | `unit_system` IN *opt.*, `verbose` IN (false) | Sets the internal unit system for the operators that run after it (values of `global` are already converted, see [Units](../libraries/units.md#internal-unit-system)). `verbose` prints the table of units. |
+
+## Plugin `onikaTools` { #onikatools }
+
+### `memory_stats` { #memory-stats }
+
+`memory_stats` prints the memory used
+by the process and by slot values. Insert it anywhere in the graph:
+
+``` yaml
+simulation:
+  - global
+  - compute_loop
+  - memory_stats: { graph_res_mem: true }
+```
+
+| Slot | Default | Meaning |
+|---|---|---|
+| `mpi` | `MPI_COMM_WORLD` | Communicator for min/max/average over processes. |
+| `rusage_stats` | `true` | Print process memory usage (`getrusage`). |
+| `graph_slots` | `true` | Print the memory used by the values of the slots, per type. |
+| `graph_res_mem` | `false` | Print the resident memory increase of each operator (values are 0 unless [`--profiling-resmem true`](configuration.md#config-profiling)). |
+| `musage_threshold` | `1048576` | Minimum memory, in bytes, of a slot value to be listed in the slot table. |
+| `page_size` | `4096` | Memory page size, for resident memory estimates. |

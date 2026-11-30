@@ -200,7 +200,7 @@ std::cout << onika::memory::memory_bytes(a, c) << std::endl;   // 8192
 ```
 
 Slot types with a `memory_bytes()` method are reported by the
-[`memory_stats`](../operators/advanced.md#memory-stats) operator.
+[`memory_stats`](../reference/builtin-operators.md#memory-stats) operator.
 
 `onika::memory::MemoryResourceCounters` reads the counters of the process:
 

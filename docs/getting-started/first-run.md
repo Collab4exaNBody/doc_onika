@@ -150,6 +150,6 @@ Current timestep = 3
 ```
 
 Other options control the run itself (threads, GPU, profiling...), for
-example `--omp_num_threads 4` or `--profiling-summary`. See [Command-line options](../running/command-line.md).
+example `--omp_num_threads 4` or `--profiling-summary`. See [Running a simulation](../running/run.md).
 
 Next step: [Your first input file](first-input.md), to write this input file yourself.

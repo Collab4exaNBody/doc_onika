@@ -325,22 +325,5 @@ It returns the `hash()` of every operator whose `pathname()` matches one of
 the expressions. The optional `message` argument prints each match with
 `ldbg`.
 
-## Operator memory statistics: `memory_stats` { #memory-stats }
-
-The `memory_stats` operator of the `onikaTools` plugin prints the memory used
-by the process and by slot values. Insert it anywhere in the graph:
-
-``` yaml
-simulation:
-  - global
-  - compute_loop
-  - memory_stats: { graph_res_mem: true }
-```
-
-| Slot | Default | Meaning |
-|---|---|---|
-| `mpi` | `MPI_COMM_WORLD` | Communicator for min/max/average over processes. |
-| `rusage_stats` | `true` | Print process memory usage (`getrusage`). |
-| `graph_slots` | `true` | Print the memory used by the values of the slots, per type. |
-| `graph_res_mem` | `false` | Print the resident memory increase of each operator (values are 0 unless `--profiling-resmem true`). |
-| `page_size` | `4096` | Memory page size, for resident memory estimates. |
+To print the memory used by slot values and by each operator, insert the
+[`memory_stats`](../reference/builtin-operators.md#memory-stats) operator in the graph.

@@ -3,7 +3,7 @@
 <span class="badge badge-opdev">Operator developer</span> <span class="badge badge-core">Framework developer</span>
 
 Smaller tools of `onika/` used by operators and applications: logging,
-strings, files, YAML helpers, small containers and unit tests. Examples were
+strings, files, YAML helpers and small containers. Examples were
 compiled and run against Onika 1.1.0.
 
 ## Logging { #logging }
@@ -50,7 +50,7 @@ buffer, usable without allocation), `function_name_and_args("f(a,b)", name, args
 
 | Function | Meaning |
 |---|---|
-| `data_file_path(path)` | Finds a data file: a relative `path` is searched in the directories of `ONIKA_DATA_PATH` (`.:./data:<install>/share/data` by default), the first match is returned; if none is found, a warning lists the directories searched. Use it for every input data file read by an operator. |
+| `data_file_path(path)` | Finds a data file: a relative `path` is searched in the directories of `ONIKA_DATA_PATH` (`.:./data:<install>/data` by default, set by `setup-env.sh`), the first match is returned; if none is found, a warning lists the directories searched. Use it for every input data file read by an operator. |
 | `config_file_path(path)` | Same for input files (`.msp`), in `ONIKA_CONFIG_PATH`. Used by `includes`. |
 | `set_data_file_dirs("dir1:dir2")` | Changes the data search path. |
 | `dirname`, `is_relative_path`, `concat_dir_path`, `resolve_file_path` | Path helpers. |
@@ -110,46 +110,7 @@ Others: `onika/hash_utils.h` (`multi_hash(a, b, ...)`, combined `std::hash`),
 `omp_spin_mutex`), `onika/color_scale.h` (RGB colors), `onika/plot1d.h`
 (`Plot1D`, sampled curves).
 
-## Unit tests { #unit-tests }
+## Unit tests
 
-`onika/test/unit_test.h` lets plugins embed unit tests, run with
-`--run_unit_tests true`:
-
-``` cpp
-#include <onika/test/unit_test.h>
-#include <onika/string_utils.h>
-
-ONIKA_UNIT_TEST(my_string_tests)
-{
-  ONIKA_TEST_ASSERT( onika::format_string("%03d", 7) == "007" );
-  ONIKA_TEST_ASSERT( onika::split_string("a b c").size() == 3 );
-}
-```
-
-``` bash
-$ onika-exec /dev/null --run_unit_tests true --generate_plugins_db true
-```
-
-``` text
-Unit test 1/6 : my_failing_test ... Assertion '1 + 1 == 3' failed
-FAILED
-Unit test 2/6 : my_string_tests ... Ok
-Unit test 3/6 : onika_physics_units_conversion ... ...
-Unit test 4/6 : xsdatamove_process_id_range_size ... Ok
-...
-Executed 6 unit tests : 4 passed, 2 failed
-```
-
-The tests of Onika itself and of the **loaded** plugins are run, then the
-program exits. The exit code is the number of failed tests, so it can be used
-in CI.
-
-!!! warning "Load the plugins"
-
-    Plugins are loaded on demand (when an input file uses one of their
-    operators). With an empty input file, only the tests of Onika itself run,
-    unless the plugin database is being regenerated: add
-    `--generate_plugins_db true` to load all plugins and run all tests.
-
-For tests driven by CMake (`ctest`), see
-[CMake options](../reference/cmake-options.md#tests).
+`onika/test/unit_test.h` (`ONIKA_UNIT_TEST`, `ONIKA_TEST_ASSERT`) embeds unit
+tests in plugins: see [Testing](../operators/testing.md#unit-tests).

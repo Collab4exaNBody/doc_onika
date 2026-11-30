@@ -16,7 +16,7 @@ define operators or batches:
 |---|---|
 | `simulation` | Entry point: the operator (usually a list) that Onika runs. |
 | `includes` | List of other input files to load first. See [Includes and merging](#msp-includes). |
-| `configuration` | Settings of the Onika runtime (logging, profiling, threads, GPU...). See [The `configuration` block](configuration.md). |
+| `configuration` | Settings of the Onika runtime (logging, profiling, threads, GPU...). See [Configuration reference](../reference/configuration.md). |
 | *any other name* | Default values for an operator of that name, or the definition of a new **batch** (named group of operators). |
 
 ``` yaml
@@ -260,4 +260,4 @@ configuration:
     global: { nsteps: 100 }
 ```
 
-Runtime options such as `--omp_num_threads` are described in [Command-line options](../running/command-line.md).
+Runtime options such as `--omp_num_threads` are described in the [Configuration reference](../reference/configuration.md).

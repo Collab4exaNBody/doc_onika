@@ -54,3 +54,58 @@
   height: 3.2rem;
   width: auto;
 }
+
+/* Left sidebar with the page sections integrated (toc.integrate).
+   Desktop layout only: the mobile drawer keeps the theme defaults.
+   Colors come from theme variables, so they follow light and dark modes. */
+@media screen and (min-width: 76.25em) {
+
+  /* Current page: bold, accent color, light background pill. */
+  .md-nav--primary .md-nav__item--active > .md-nav__link--active {
+    font-weight: 700;
+    color: var(--md-accent-fg-color);
+    /* background drawn around the text without moving it */
+    background-color: var(--md-accent-fg-color--transparent);
+    box-shadow: 0 0 0 .3rem var(--md-accent-fg-color--transparent);
+    border-radius: .1rem;
+  }
+
+  /* Sections of the current page: a guide line on the left, smaller muted text. */
+  .md-nav--primary .md-nav--secondary {
+    margin: .3rem 0 .5rem .1rem;
+    border-left: .1rem solid var(--md-default-fg-color--lightest);
+  }
+  .md-nav--primary .md-nav--secondary .md-nav__list {
+    padding-left: 0;
+  }
+  .md-nav--primary .md-nav--secondary .md-nav__item {
+    padding-left: .6rem;
+  }
+  .md-nav--primary .md-nav--secondary .md-nav__link {
+    font-size: .95em;
+    color: var(--md-default-fg-color--light);
+    margin-top: .35em;
+  }
+  /* Third level (### headings): further in, smaller. */
+  .md-nav--primary .md-nav--secondary .md-nav .md-nav__link {
+    font-size: .9em;
+  }
+
+  /* Hovered and currently read section: accent color and a marker on the guide line. */
+  .md-nav--primary .md-nav--secondary .md-nav__link:hover,
+  .md-nav--primary .md-nav--secondary .md-nav__link--active {
+    color: var(--md-accent-fg-color);
+  }
+  .md-nav--primary .md-nav--secondary > .md-nav__list > .md-nav__item {
+    position: relative;
+  }
+  .md-nav--primary .md-nav--secondary > .md-nav__list > .md-nav__item > .md-nav__link--active::before {
+    content: "";
+    position: absolute;
+    left: -.1rem;
+    top: 0;
+    height: 1.2em;
+    margin-top: .35em;
+    border-left: .1rem solid var(--md-accent-fg-color);
+  }
+}

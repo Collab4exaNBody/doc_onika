@@ -32,7 +32,7 @@ namespace onika::app
 
 | Function | What it does |
 |---|---|
-| `init(argc, argv)` | Takes the same arguments as `onika-exec` (input files, then [command-line options](../running/command-line.md)). Initializes MPI (unless already done), OpenMP, logging, GPU and plugins, reads the input files and **builds** the simulation graph. Nothing runs yet. |
+| `init(argc, argv)` | Takes the same arguments as `onika-exec` (input files, then [options](../reference/configuration.md)). Initializes MPI (unless already done), OpenMP, logging, GPU and plugins, reads the input files and **builds** the simulation graph. Nothing runs yet. |
 | `run(ctx)` | Runs the whole simulation graph. |
 | `run(ctx, node)` | Runs only `node`, a part of the graph. |
 | `end(ctx)` | Prints the profiling summary and traces if requested, frees all slot resources, and calls `MPI_Finalize()` if Onika initialized MPI. |
@@ -44,7 +44,7 @@ The returned `ApplicationContext` gives access to the graph:
 | `get_error_code()` | `-1` if the graph is ready to run. A value `>= 0` means `init` stopped early (`--help`, unit tests, ...): return it as the exit code. |
 | `node("path")` | The operator with this path name, or `nullptr`. |
 | `set_multiple_run(true)` | Allows several calls to `run()` on the same graph (see [Running several times](#embedding-multiple-run)). |
-| `m_configuration` | The parsed [`configuration` block](../inputs/configuration.md) (`ApplicationConfiguration`). |
+| `m_configuration` | The parsed [`configuration` block](../reference/configuration.md) (`ApplicationConfiguration`). |
 | `m_mpi_rank`, `m_mpi_nprocs`, `m_ngpus`, `m_cpucount` | Resources found at initialization. |
 | `m_simulation_graph` | Root of the graph (`std::shared_ptr<OperatorNode>`). |
 
