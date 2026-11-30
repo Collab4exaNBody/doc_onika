@@ -9,7 +9,7 @@
 :   A named, typed input or output of an operator, declared with `ADD_SLOT`. Slots with the same name are connected automatically.
 
 **batch** { #term-batch }
-:   A named sequence of operators defined in an input file. It can loop and have a condition. See [Batches](../inputs/msp-language.md#msp-batches).
+:   A named sequence of operators defined in an input file. It can have a condition, loop, be unrolled, or run its operators concurrently. See [Batches](../inputs/msp-language.md#msp-batches).
 
 **rebind** { #term-rebind }
 :   Renaming of slots of a batch body, to connect operators whose slot names differ. See [Rebinding slots](../inputs/msp-language.md#msp-rebind).

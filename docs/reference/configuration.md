@@ -348,10 +348,14 @@ See also [Debugging and profiling](../running/profiling-debugging.md).
     is not always the fastest).
 
 `omp_max_nesting` · `--omp_max_nesting` *(int, default: -1)*
-:   Maximum level of nested OpenMP parallelism. `-1`: no limit.
+:   Maximum level of nested OpenMP parallelism (`omp_set_max_active_levels`),
+    used only if greater than 1. `-1` keeps the OpenMP default, which with
+    GCC is no nesting. Set it to 2 for batches with `parallel: true`, see
+    [Running operators concurrently](../inputs/msp-language.md#msp-batch-parallel).
 
 `omp_nested` · `--omp_nested` *(bool, default: false)*
-:   Enables nested OpenMP parallelism.
+:   Also calls the older `omp_set_nested(1)`. Used only if `omp_max_nesting`
+    is greater than 1.
 
 `omp_max_threads_filter` · `--omp_max_threads_filter` *(map regex → int, default: {})*
 :   Maximum number of OpenMP threads of the operators whose path matches, e.g.
